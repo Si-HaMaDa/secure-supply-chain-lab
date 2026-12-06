@@ -1,0 +1,1 @@
+{"version":2,"defects":[],"times":{"App\\Tests\\CalculatorTest::test_it_adds_two_numbers":0.004,"App\\Tests\\CalculatorTest::test_it_subtracts_two_numbers":0,"Tests\\CalculatorTest::test_it_adds_two_numbers":0.004,"Tests\\CalculatorTest::test_it_subtracts_two_numbers":0}}
