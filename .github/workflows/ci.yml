@@ -1,10 +1,5 @@
 name: "PHP CI"
 
-permissions:
-  contents: read
-  id-token: write
-  attestations: write
-
 on:
   push:
     branches: [main]
@@ -12,44 +7,10 @@ on:
     branches: [main]
 
 jobs:
-  test:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          persist-credentials: false
-
-      - name: Setup PHP
-        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962
-        with:
-          php-version: "8.2"
-          extensions: mbstring, xml
-
-      - name: Install dependencies
-        run: composer install --no-interaction --prefer-dist --optimize-autoloader
-
-      - name: Run tests
-        run: ./vendor/bin/phpunit
-
-      - name: Generate SBOM
-        run: |
-          composer CycloneDX:make-sbom \
-            --output-format=JSON \
-            --output-file=sbom.json \
-            --spec-version=1.6 \
-            --output-reproducible \
-            --validate
-
-      - name: Attest SBOM Provenance
-        if: github.event_name == 'push'
-        uses: actions/attest@508db95dd578ae2727ebd6217d5ba78e4fbda05d # v4.2.1
-        with:
-          subject-path: sbom.json
-
-      - name: Upload SBOM
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: php-sbom
-          path: sbom.json
-          if-no-files-found: error
-          retention-days: 7
+  build:
+    uses: ./.github/workflows/build.yml
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+      artifact-metadata: write
